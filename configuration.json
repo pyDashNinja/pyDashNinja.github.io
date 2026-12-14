@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-14T00:00:00Z",
+  "description": "Service discovery for DB_Access_API. Clients try db_access.endpoints in priority order and use the first one whose health check passes.",
+
+  "db_access": {
+    "api_prefix": "/api/v1/db",
+    "health_path": "/api/v1/db/health",
+    "timeout_seconds": 5,
+    "retry_after_seconds": 30,
+    "locations": {
+      "lahore": {
+        "endpoints": [
+          { "server": "lhr-app-01", "url": "https://lhr-app-01.example.internal:8000", "priority": 1, "enabled": true },
+          { "server": "lhr-app-02", "url": "https://lhr-app-02.example.internal:8000", "priority": 2, "enabled": true }
+        ]
+      },
+      "peshawar": {
+        "endpoints": [
+          { "server": "pew-app-01", "url": "https://pew-app-01.example.internal:8000", "priority": 1, "enabled": true },
+          { "server": "lhr-app-01", "url": "https://lhr-app-01.example.internal:8000", "priority": 2, "enabled": true }
+        ]
+      },
+      "karachi": {
+        "endpoints": [
+          { "server": "khi-app-01", "url": "https://khi-app-01.example.internal:8000", "priority": 1, "enabled": true },
+          { "server": "lhr-app-02", "url": "https://lhr-app-02.example.internal:8000", "priority": 2, "enabled": true }
+        ]
+      }
+    }
+  },
+
+  "servers": {
+    "lhr-app-01": {
+      "location": "lahore",
+      "host": "lhr-app-01.example.internal",
+      "ssl": {
+        "cert_name": "lhr-app-01.crt",
+        "cert_path": "/etc/ssl/db-api/lhr-app-01.crt",
+        "key_name": "lhr-app-01.key",
+        "key_path": "/etc/ssl/db-api/private/lhr-app-01.key",
+        "ca_bundle_path": "/etc/ssl/db-api/ca-bundle.crt",
+        "expires_on": "2027-12-31"
+      }
+    },
+    "lhr-app-02": {
+      "location": "lahore",
+      "host": "lhr-app-02.example.internal",
+      "ssl": {
+        "cert_name": "lhr-app-02.crt",
+        "cert_path": "/etc/ssl/db-api/lhr-app-02.crt",
+        "key_name": "lhr-app-02.key",
+        "key_path": "/etc/ssl/db-api/private/lhr-app-02.key",
+        "ca_bundle_path": "/etc/ssl/db-api/ca-bundle.crt",
+        "expires_on": "2027-12-31"
+      }
+    },
+    "pew-app-01": {
+      "location": "peshawar",
+      "host": "pew-app-01.example.internal",
+      "ssl": {
+        "cert_name": "pew-app-01.crt",
+        "cert_path": "C:\\certs\\db-api\\pew-app-01.crt",
+        "key_name": "pew-app-01.key",
+        "key_path": "C:\\certs\\db-api\\private\\pew-app-01.key",
+        "ca_bundle_path": "C:\\certs\\db-api\\ca-bundle.crt",
+        "expires_on": "2027-12-31"
+      }
+    },
+    "khi-app-01": {
+      "location": "karachi",
+      "host": "khi-app-01.example.internal",
+      "ssl": {
+        "cert_name": "khi-app-01.crt",
+        "cert_path": "/etc/ssl/db-api/khi-app-01.crt",
+        "key_name": "khi-app-01.key",
+        "key_path": "/etc/ssl/db-api/private/khi-app-01.key",
+        "ca_bundle_path": "/etc/ssl/db-api/ca-bundle.crt",
+        "expires_on": "2027-12-31"
+      }
+    }
+  },
+
+  "databases": {
+    "dev": {
+      "dsn": "dev-db.example.internal:1521/DEVPDB",
+      "host": "dev-db.example.internal",
+      "port": 1521,
+      "service_name": "DEVPDB",
+      "user": "db_api_dev",
+      "password_env": "DEV_ORACLE_PASSWORD",
+      "access": "read-write"
+    },
+    "qa": {
+      "dsn": "qa-db.example.internal:1521/QAPDB",
+      "host": "qa-db.example.internal",
+      "port": 1521,
+      "service_name": "QAPDB",
+      "user": "db_api_qa",
+      "password_env": "QA_ORACLE_PASSWORD",
+      "access": "read-write"
+    },
+    "live_read_only": {
+      "dsn": "live-db.example.internal:1521/PRODPDB",
+      "host": "live-db.example.internal",
+      "port": 1521,
+      "service_name": "PRODPDB",
+      "user": "select_api_ro",
+      "password_env": "ORACLE_READ_PASSWORD",
+      "access": "read-only"
+    },
+    "live_read_write": {
+      "dsn": "live-db.example.internal:1521/PRODPDB",
+      "host": "live-db.example.internal",
+      "port": 1521,
+      "service_name": "PRODPDB",
+      "user": "db_api_rw",
+      "password_env": "ORACLE_WRITE_PASSWORD",
+      "access": "read-write"
+    }
+  }
+}
