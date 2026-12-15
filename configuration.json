@@ -11,7 +11,7 @@
     "locations": {
       "lahore": {
         "endpoints": [
-          { "server": "lhr-app-01", "url": "https://lhr-app-01.example.internal:8000", "priority": 1, "enabled": true },
+          { "server": "lhr-app-01", "url": "1234", "priority": 1, "enabled": true },
           { "server": "lhr-app-02", "url": "https://lhr-app-02.example.internal:8000", "priority": 2, "enabled": true }
         ]
       },
