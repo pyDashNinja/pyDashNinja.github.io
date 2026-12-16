@@ -1,122 +1,13 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-14T00:00:00Z",
-  "description": "Service discovery for DB_Access_API. Clients try db_access.endpoints in priority order and use the first one whose health check passes.",
-
-  "db_access": {
-    "api_prefix": "/api/v1/db",
-    "health_path": "/api/v1/db/health",
-    "timeout_seconds": 5,
-    "retry_after_seconds": 30,
-    "locations": {
-      "lahore": {
-        "endpoints": [
-          { "server": "lhr-app-01", "url": "1234", "priority": 1, "enabled": true },
-          { "server": "lhr-app-02", "url": "https://lhr-app-02.example.internal:8000", "priority": 2, "enabled": true }
-        ]
-      },
-      "peshawar": {
-        "endpoints": [
-          { "server": "pew-app-01", "url": "https://pew-app-01.example.internal:8000", "priority": 1, "enabled": true },
-          { "server": "lhr-app-01", "url": "https://lhr-app-01.example.internal:8000", "priority": 2, "enabled": true }
-        ]
-      },
-      "karachi": {
-        "endpoints": [
-          { "server": "khi-app-01", "url": "https://khi-app-01.example.internal:8000", "priority": 1, "enabled": true },
-          { "server": "lhr-app-02", "url": "https://lhr-app-02.example.internal:8000", "priority": 2, "enabled": true }
-        ]
-      }
-    }
+  "v": 1,
+  "alg": "AES-256-GCM",
+  "kdf": "Argon2id",
+  "kdf_params": {
+    "memory_cost": 65536,
+    "iterations": 3,
+    "lanes": 4
   },
-
-  "servers": {
-    "lhr-app-01": {
-      "location": "lahore",
-      "host": "lhr-app-01.example.internal",
-      "ssl": {
-        "cert_name": "lhr-app-01.crt",
-        "cert_path": "/etc/ssl/db-api/lhr-app-01.crt",
-        "key_name": "lhr-app-01.key",
-        "key_path": "/etc/ssl/db-api/private/lhr-app-01.key",
-        "ca_bundle_path": "/etc/ssl/db-api/ca-bundle.crt",
-        "expires_on": "2027-12-31"
-      }
-    },
-    "lhr-app-02": {
-      "location": "lahore",
-      "host": "lhr-app-02.example.internal",
-      "ssl": {
-        "cert_name": "lhr-app-02.crt",
-        "cert_path": "/etc/ssl/db-api/lhr-app-02.crt",
-        "key_name": "lhr-app-02.key",
-        "key_path": "/etc/ssl/db-api/private/lhr-app-02.key",
-        "ca_bundle_path": "/etc/ssl/db-api/ca-bundle.crt",
-        "expires_on": "2027-12-31"
-      }
-    },
-    "pew-app-01": {
-      "location": "peshawar",
-      "host": "pew-app-01.example.internal",
-      "ssl": {
-        "cert_name": "pew-app-01.crt",
-        "cert_path": "C:\\certs\\db-api\\pew-app-01.crt",
-        "key_name": "pew-app-01.key",
-        "key_path": "C:\\certs\\db-api\\private\\pew-app-01.key",
-        "ca_bundle_path": "C:\\certs\\db-api\\ca-bundle.crt",
-        "expires_on": "2027-12-31"
-      }
-    },
-    "khi-app-01": {
-      "location": "karachi",
-      "host": "khi-app-01.example.internal",
-      "ssl": {
-        "cert_name": "khi-app-01.crt",
-        "cert_path": "/etc/ssl/db-api/khi-app-01.crt",
-        "key_name": "khi-app-01.key",
-        "key_path": "/etc/ssl/db-api/private/khi-app-01.key",
-        "ca_bundle_path": "/etc/ssl/db-api/ca-bundle.crt",
-        "expires_on": "2027-12-31"
-      }
-    }
-  },
-
-  "databases": {
-    "dev": {
-      "dsn": "dev-db.example.internal:1521/DEVPDB",
-      "host": "dev-db.example.internal",
-      "port": 1521,
-      "service_name": "DEVPDB",
-      "user": "db_api_dev",
-      "password_env": "DEV_ORACLE_PASSWORD",
-      "access": "read-write"
-    },
-    "qa": {
-      "dsn": "qa-db.example.internal:1521/QAPDB",
-      "host": "qa-db.example.internal",
-      "port": 1521,
-      "service_name": "QAPDB",
-      "user": "db_api_qa",
-      "password_env": "QA_ORACLE_PASSWORD",
-      "access": "read-write"
-    },
-    "live_read_only": {
-      "dsn": "live-db.example.internal:1521/PRODPDB",
-      "host": "live-db.example.internal",
-      "port": 1521,
-      "service_name": "PRODPDB",
-      "user": "select_api_ro",
-      "password_env": "ORACLE_READ_PASSWORD",
-      "access": "read-only"
-    },
-    "live_read_write": {
-      "dsn": "live-db.example.internal:1521/PRODPDB",
-      "host": "live-db.example.internal",
-      "port": 1521,
-      "service_name": "PRODPDB",
-      "user": "db_api_rw",
-      "password_env": "ORACLE_WRITE_PASSWORD",
-      "access": "read-write"
-    }
-  }
+  "salt": "XeSwvDciTE2s6Dmy12a9Tg==",
+  "nonce": "hgQIAiLWBv0IdXw1",
+  "data": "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"
 }
